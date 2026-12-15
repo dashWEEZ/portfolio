@@ -1,51 +1,119 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ title }}{% endblock %}
+{% block title %}Loisirs – Maël Buffin{% endblock %}
 
 {% block body %}
-    <section class="hero-box mb-4">
-        <span class="badge badge-tech mb-2">Loisirs, Passions &amp; Projets</span>
-        <h1 class="display-5 fw-bold mb-2">Mes loisirs, passions et projets</h1>
-        <p class="lead mb-0">
-            En dehors des cours, je m'intéresse à des activités qui développent l'analyse, la curiosité technique et la réflexion, tout en nourrissant mon projet professionnel dans les réseaux et la cybersécurité.
+<div class="container py-5" style="max-width: 960px;">
+
+    <header class="mb-5 pb-4 border-bottom border-secondary border-opacity-25">
+        <h1 class="fw-bold mb-2">Loisirs</h1>
+        <p class="text-secondary mb-0">
+            Ce qui m'occupe en dehors des cours et qui nourrit ma curiosité au quotidien.
         </p>
+    </header>
+
+    {# 1. Économie : image à droite #}
+    <section class="row g-4 align-items-center py-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-md-7">
+            <h2 class="h5 fw-semibold text-light mb-2">Économie</h2>
+            <p class="small text-secondary mb-0">
+                J'adore comprendre l'économie mondiale pour mieux comprendre le monde : suivre les grands équilibres,
+                les marchés et ce qui pousse les acteurs à agir permet de relier l'actualité concrète à des mécanismes globaux.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img src="{{ asset('images/economy_docs.jpg') }}"
+                 alt="Économie mondiale"
+                 class="img-fluid rounded w-100 border border-secondary border-opacity-25"
+                 style="height: 170px; object-fit: cover;">
+        </div>
     </section>
 
-    <div class="row g-4">
-        <div class="col-md-6 col-lg-4">
-            <article class="card card-glass h-100">
-                <img src="{{ asset('images/tech_network.jpg') }}" alt="Environnement réseau et matériel informatique" class="img-showcase">
-                <div class="card-body">
-                    <h2 class="h5 card-title text-info">Veille tech &amp; cybersécurité</h2>
-                    <p class="card-text mb-0">
-                        Je suis l'actualité technologique, les architectures réseaux et les bases de la cybersécurité en pratiquant sur des environnements Linux, des topologies réseau et des outils d'automatisation.
-                    </p>
-                </div>
-            </article>
+    {# 2. Actualités & documentaires : image à gauche #}
+    <section class="row g-4 align-items-center py-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-md-5 order-2 order-md-1">
+            <img src="{{ asset('images/actu.jpg') }}"
+                 alt="Actualités et documentaires"
+                 class="img-fluid rounded w-100 border border-secondary border-opacity-25"
+                 style="height: 170px; object-fit: cover;">
         </div>
+        <div class="col-md-7 order-1 order-md-2">
+            <h2 class="h5 fw-semibold text-light mb-2">Actualités &amp; documentaires</h2>
+            <p class="small text-secondary mb-0">
+                J'aime m'informer sur le monde et je suis très curieux, donc j'aime toujours découvrir de nouvelles choses.
+                Les documentaires et l'actualité sont pour moi un moyen direct d'explorer des sujets variés et de renouveler mon regard.
+            </p>
+        </div>
+    </section>
 
-        <div class="col-md-6 col-lg-4">
-            <article class="card card-glass h-100">
-                <img src="{{ asset('images/chess_strategy.jpg') }}" alt="Échiquier et réflexion stratégique" class="img-showcase">
-                <div class="card-body">
-                    <h2 class="h5 card-title text-info">Jeux vidéo, échecs &amp; stratégie</h2>
-                    <p class="card-text mb-0">
-                        La pratique des échecs et des jeux vidéo (compétitifs, gestion et systèmes) m'aide à anticiper, optimiser des choix et garder de la méthode face à des situations dynamiques.
-                    </p>
-                </div>
-            </article>
+    {# 3. Jeux vidéo : image à droite #}
+    <section class="row g-4 align-items-center py-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-md-7">
+            <h2 class="h5 fw-semibold text-light mb-2">Jeux vidéo</h2>
+            <p class="small text-secondary mb-0">
+                J'aime les jeux en groupe pour l'ambiance, la coordination, l'entraide et les moments partagés à plusieurs,
+                où l'organisation collective et la réactivité font toute la différence.
+            </p>
         </div>
+        <div class="col-md-5">
+            <img src="{{ asset('images/jeu.png') }}"
+                 alt="Jeux vidéo en groupe"
+                 class="img-fluid rounded w-100 border border-secondary border-opacity-25"
+                 style="height: 170px; object-fit: cover;">
+        </div>
+    </section>
 
-        <div class="col-md-6 col-lg-4">
-            <article class="card card-glass h-100">
-                <img src="{{ asset('images/economy_docs.jpg') }}" alt="Analyse économique, actualités et documentaires" class="img-showcase">
-                <div class="card-body">
-                    <h2 class="h5 card-title text-info">Économie, actualités &amp; documentaires</h2>
-                    <p class="card-text mb-0">
-                        Je m'intéresse à la culture générale, aux marchés et à l'économie, ainsi qu'aux documentaires et formats de vulgarisation pour comprendre les enjeux techniques et sociétaux de demain.
-                    </p>
-                </div>
-            </article>
+    {# 4. Jeux de stratégie : image à gauche #}
+    <section class="row g-4 align-items-center py-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-md-5 order-2 order-md-1">
+            <img src="{{ asset('images/chess_strategy.jpg') }}"
+                 alt="Jeux de stratégie et échecs"
+                 class="img-fluid rounded w-100 border border-secondary border-opacity-25"
+                 style="height: 170px; object-fit: cover;">
         </div>
-    </div>
+        <div class="col-md-7 order-1 order-md-2">
+            <h2 class="h5 fw-semibold text-light mb-2">Jeux de stratégie</h2>
+            <p class="small text-secondary mb-0">
+                J'apprécie les jeux de stratégie comme les échecs ou le poker, où il faut anticiper, gérer l'incertitude,
+                analyser les probabilités et s'adapter aux décisions de l'adversaire.
+            </p>
+        </div>
+    </section>
+
+    {# 5. Computer Science & Réseaux : image à droite #}
+    <section class="row g-4 align-items-center py-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-md-7">
+            <h2 class="h5 fw-semibold text-light mb-2">Computer Science &amp; Réseaux</h2>
+            <p class="small text-secondary mb-0">
+                En dehors de ce qu'on voit en cours, j'aime me renseigner et découvrir de nouvelles choses sur l'informatique :
+                explorer de nouveaux outils, comprendre comment fonctionnent les systèmes et les réseaux et suivre ce qui se fait de nouveau.
+            </p>
+        </div>
+        <div class="col-md-5">
+            <img src="{{ asset('images/tech_network.jpg') }}"
+                 alt="Computer Science et Réseaux"
+                 class="img-fluid rounded w-100 border border-secondary border-opacity-25"
+                 style="height: 170px; object-fit: cover;">
+        </div>
+    </section>
+
+    {# 6. Vulgarisation scientifique & sciences sociales : image à gauche #}
+    <section class="row g-4 align-items-center pt-4">
+        <div class="col-md-5 order-2 order-md-1">
+            <img src="{{ asset('images/OIP.jpg') }}"
+                 alt="Vulgarisation scientifique et sciences sociales"
+                 class="img-fluid rounded w-100 border border-secondary border-opacity-25"
+                 style="height: 170px; object-fit: cover;">
+        </div>
+        <div class="col-md-7 order-1 order-md-2">
+            <h2 class="h5 fw-semibold text-light mb-2">Vulgarisation scientifique &amp; sciences sociales</h2>
+            <p class="small text-secondary mb-0">
+                J'ai toujours aimé découvrir comment fonctionne notre monde, aussi bien sur le plan scientifique que sur
+                les comportements humains, la société et l'organisation collective. La vulgarisation rend ces sujets accessibles
+                et passionnants à explorer.
+            </p>
+        </div>
+    </section>
+
+</div>
 {% endblock %}

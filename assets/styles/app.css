@@ -1,23 +1,14 @@
 :root {
-    --bg-canvas: #0c1017;
-    --bg-surface: #131923;
-    --bg-surface-elevated: #192230;
-    --border-hairline: #253142;
-    --text-main: #e6edf3;
-    --text-muted: #93a1b5;
-    --accent-primary: #38bdf8;
-    --accent-secondary: #34d399;
+    --bg-canvas: #0e1116;
+    --bg-surface: #141920;
+    --bg-surface-elevated: #1b222c;
+    --border-hairline: #27303f;
+    --text-main: #e5e9f0;
+    --text-muted: #98a2b3;
+    --accent-primary: #60a5fa;
+    --accent-secondary: #cbd5e1;
     --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
-}
-
-@keyframes gridDrift {
-    0% {
-        background-position: 0 0, 0 0;
-    }
-    100% {
-        background-position: 96px 96px, 96px 96px;
-    }
 }
 
 html,
@@ -25,13 +16,9 @@ body {
     min-height: 100%;
     font-family: var(--font-sans);
     background-color: var(--bg-canvas);
-    background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.085) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.085) 1px, transparent 1px);
-    background-size: 32px 32px;
-    animation: gridDrift 12s linear infinite;
+    background-image: linear-gradient(180deg, #11151c 0%, #0b0d12 100%);
+    background-attachment: fixed;
     color: var(--text-main);
-    cursor: crosshair;
     display: flex;
     flex-direction: column;
 }
@@ -54,7 +41,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Barre de navigation */
 .navbar-custom {
-    background-color: rgba(12, 16, 23, 0.94);
+    background-color: rgba(14, 17, 22, 0.96);
     border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -101,7 +88,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .card-glass:hover {
-    border-color: #36465e;
+    border-color: #374357;
 }
 
 .card-glass .card-header {
@@ -187,7 +174,7 @@ h1, h2, h3, h4, h5, h6 {
     padding: 0;
     border-radius: 4px;
     border: 1px solid rgba(148, 163, 184, 0.2);
-    background-color: rgba(19, 25, 35, 0.75);
+    background-color: rgba(20, 25, 32, 0.8);
     color: var(--text-muted);
     opacity: 0.2;
     font-size: 0.85rem;
@@ -205,13 +192,6 @@ h1, h2, h3, h4, h5, h6 {
     border-color: var(--accent-primary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html,
-    body {
-        animation: none;
-    }
-}
-
 /* Impression propre du CV */
 @media print {
     .no-print,
@@ -222,7 +202,6 @@ h1, h2, h3, h4, h5, h6 {
     }
 
     body {
-        animation: none !important;
         cursor: auto !important;
         background: #ffffff !important;
         color: #111827 !important;
@@ -235,4 +214,38 @@ h1, h2, h3, h4, h5, h6 {
         border: 1px solid #cbd5e1 !important;
         border-left: 3px solid #0f172a !important;
     }
+}
+/* Hiérarchie de lecture et rythme visuel */
+main p,
+main li {
+    max-width: 65ch;
+}
+
+.lead,
+main > .container > p,
+section > p {
+    line-height: 1.65;
+}
+
+/* Harmonisation des visuels (loisirs & preuves) */
+section img.img-fluid,
+.card-glass img.img-fluid {
+    aspect-ratio: 16 / 10;
+    height: auto !important;
+    max-height: 230px !important;
+    object-fit: cover;
+    transition: transform 0.25s ease, border-color 0.2s ease;
+}
+
+section img.img-fluid:hover,
+.card-glass img.img-fluid:hover {
+    transform: scale(1.015);
+    border-color: rgba(148, 163, 184, 0.45) !important;
+}
+
+/* Espacement plus aéré entre les grandes sections */
+section.py-4,
+section.pt-4 {
+    padding-top: 1.75rem !important;
+    padding-bottom: 1.75rem !important;
 }
