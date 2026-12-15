@@ -3,6 +3,49 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block body %}
-    <h1>{{ title }}</h1>
-    <p>Mes passions : informatique, pêche, échecs et jeux vidéo.</p>
+    <section class="hero-box mb-4">
+        <span class="badge badge-tech mb-2">Loisirs, Passions &amp; Projets</span>
+        <h1 class="display-5 fw-bold mb-2">Mes loisirs, passions et projets</h1>
+        <p class="lead mb-0">
+            En dehors des cours, je m'intéresse à des activités qui développent l'analyse, la curiosité technique et la réflexion, tout en nourrissant mon projet professionnel dans les réseaux et la cybersécurité.
+        </p>
+    </section>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <article class="card card-glass h-100">
+                <img src="{{ asset('images/tech_network.jpg') }}" alt="Environnement réseau et matériel informatique" class="img-showcase">
+                <div class="card-body">
+                    <h2 class="h5 card-title text-info">Veille tech &amp; cybersécurité</h2>
+                    <p class="card-text mb-0">
+                        Je suis l'actualité technologique, les architectures réseaux et les bases de la cybersécurité en pratiquant sur des environnements Linux, des topologies réseau et des outils d'automatisation.
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <article class="card card-glass h-100">
+                <img src="{{ asset('images/chess_strategy.jpg') }}" alt="Échiquier et réflexion stratégique" class="img-showcase">
+                <div class="card-body">
+                    <h2 class="h5 card-title text-info">Jeux vidéo, échecs &amp; stratégie</h2>
+                    <p class="card-text mb-0">
+                        La pratique des échecs et des jeux vidéo (compétitifs, gestion et systèmes) m'aide à anticiper, optimiser des choix et garder de la méthode face à des situations dynamiques.
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <article class="card card-glass h-100">
+                <img src="{{ asset('images/economy_docs.jpg') }}" alt="Analyse économique, actualités et documentaires" class="img-showcase">
+                <div class="card-body">
+                    <h2 class="h5 card-title text-info">Économie, actualités &amp; documentaires</h2>
+                    <p class="card-text mb-0">
+                        Je m'intéresse à la culture générale, aux marchés et à l'économie, ainsi qu'aux documentaires et formats de vulgarisation pour comprendre les enjeux techniques et sociétaux de demain.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </div>
 {% endblock %}

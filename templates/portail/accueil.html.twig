@@ -3,6 +3,26 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block body %}
-    <h1>Bienvenue sur mon site</h1>
-    <p>Découvrez mon parcours, mes projets et mes centres d'intérêt.</p>
+    <section class="hero-box mb-4">
+        <span class="badge badge-tech mb-2">BUT Réseaux &amp; Télécommunications — 1<sup>re</sup> année · IUT de Roanne</span>
+        <h1 class="display-5 fw-bold mb-2">Maël Buffin</h1>
+        <p class="h5 text-info mb-3">Groupe TP : A2 — Parcours Réseaux, Systèmes &amp; Cybersécurité</p>
+        <p class="lead mb-0">
+            Étudiant en 1<sup>re</sup> année de BUT Réseaux et Télécommunications à l'IUT de Roanne (Université Jean Monnet), je développe mes compétences techniques en réseaux, systèmes Linux, développement web et cybersécurité en vue d'un futur stage ou d'une alternance.
+        </p>
+    </section>
+
+    <section class="card card-glass">
+        <div class="card-header">
+            <h2 class="h5 mb-0">Pour en savoir plus</h2>
+        </div>
+        <div class="card-body">
+            <p class="mb-3">
+                Découvrez mes loisirs, mes passions, mes envies et mes projets en lien avec l'informatique et les réseaux, illustrés par des visuels libres de droits.
+            </p>
+            <a href="{{ path('app_loisirs') }}" class="btn btn-info fw-semibold">
+                Découvrir mes loisirs et projets
+            </a>
+        </div>
+    </section>
 {% endblock %}
