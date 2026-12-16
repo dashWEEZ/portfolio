@@ -1,0 +1,3 @@
+<?php //12541167e3ab111d9ea69efd5a68efdc
+
+return [PHP_INT_MAX, 'styles/app.css'];
