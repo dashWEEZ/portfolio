@@ -2,20 +2,18 @@
 
 namespace App\Controller;
 
+use App\Entity\VisiteurCv;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class PortailController extends AbstractController
 {
-    private function getCheminCsv(): string
-    {
-        return $this->getParameter('kernel.project_dir') . '/var/visiteurs_cv.csv';
-    }
-
     #[Route('/', name: 'app_accueil')]
     public function accueil(): Response
     {
@@ -33,7 +31,7 @@ final class PortailController extends AbstractController
     }
 
     #[Route('/presentation', name: 'app_presentation', methods: ['GET', 'POST'])]
-    public function presentation(Request $request): Response
+    public function presentation(Request $request, EntityManagerInterface $entityManager): Response
     {
         $session = $request->getSession();
         $accesCv = false;
@@ -45,7 +43,7 @@ final class PortailController extends AbstractController
             'email' => '',
         ];
 
-        $codeAdminAttendu = $_ENV['ADMIN_SECRET_CODE'] ?? 'MonCodeSecret2026';
+        $codeAdminAttendu = $_ENV['ADMIN_SECRET_CODE'] ?? $_SERVER['ADMIN_SECRET_CODE'] ?? 'MonCodeSecret2026';
 
         if ($request->isMethod('POST')) {
             $action = (string) $request->request->get('action', 'cv');
@@ -71,13 +69,20 @@ final class PortailController extends AbstractController
                     $erreurFormulaire = 'Veuillez cocher la case de consentement avant de valider.';
                 } else {
                     $accesCv = true;
-                    $this->enregistrerVisiteurCsv($visiteur, $request);
+                    $entree = new VisiteurCv(
+                        $visiteur['nom'],
+                        $visiteur['entreprise'],
+                        $visiteur['email'],
+                        $request->getClientIp() ?? 'Inconnue'
+                    );
+                    $entityManager->persist($entree);
+                    $entityManager->flush();
                 }
             }
         }
 
         $isAdmin = (bool) $session->get('is_admin', false);
-        $logsVisiteurs = $isAdmin ? $this->lireVisiteursCsv() : [];
+        $logsVisiteurs = $isAdmin ? $this->lireVisiteursBdd($entityManager) : [];
 
         return $this->render('portail/presentation.html.twig', [
             'title' => 'CV — Maël Buffin',
@@ -109,18 +114,39 @@ final class PortailController extends AbstractController
     }
 
     #[Route('/admin/export-csv', name: 'app_admin_export_csv', methods: ['GET'])]
-    public function exportCsv(Request $request): Response
+    public function exportCsv(Request $request, EntityManagerInterface $entityManager): Response
     {
         if (!$request->getSession()->get('is_admin', false)) {
             throw $this->createAccessDeniedException('Accès réservé à l’administrateur.');
         }
 
-        $cheminCsv = $this->getCheminCsv();
-        if (!file_exists($cheminCsv)) {
-            file_put_contents($cheminCsv, "\xEF\xBB\xBFDate;Heure;Nom;Entreprise;Email;IP\n");
-        }
+        $visiteurs = $entityManager->getRepository(VisiteurCv::class)
+            ->findBy([], ['dateEnregistrement' => 'DESC']);
 
-        $response = new BinaryFileResponse($cheminCsv);
+        $response = new StreamedResponse(function () use ($visiteurs) {
+            $handle = fopen('php://output', 'wb');
+            if ($handle === false) {
+                return;
+            }
+
+            fwrite($handle, "\xEF\xBB\xBF");
+            fputcsv($handle, ['Date', 'Heure', 'Nom', 'Entreprise', 'Email', 'IP'], ';');
+
+            foreach ($visiteurs as $v) {
+                fputcsv($handle, [
+                    $v->getDateEnregistrement()->format('d/m/Y'),
+                    $v->getDateEnregistrement()->format('H:i:s'),
+                    $v->getNom(),
+                    $v->getEntreprise(),
+                    $v->getEmail(),
+                    $v->getIp(),
+                ], ';');
+            }
+
+            fclose($handle);
+        });
+
+        $response->headers->set('Content-Type', 'text/csv; charset=utf-8');
         $response->setContentDisposition(
             ResponseHeaderBag::DISPOSITION_ATTACHMENT,
             'visiteurs_cv_' . date('Y-m-d') . '.csv'
@@ -137,69 +163,26 @@ final class PortailController extends AbstractController
         ]);
     }
 
-    private function enregistrerVisiteurCsv(array $visiteur, Request $request): void
+    /**
+     * @return array<int, array<string, string>>
+     */
+    private function lireVisiteursBdd(EntityManagerInterface $entityManager): array
     {
-        $cheminCsv = $this->getCheminCsv();
-        $nouveauFichier = !file_exists($cheminCsv);
-
-        $handle = fopen($cheminCsv, 'ab');
-        if ($handle === false) {
-            return;
-        }
-
-        if ($nouveauFichier) {
-            // BOM UTF-8 pour qu'Excel affiche les accents correctement
-            fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, ['Date', 'Heure', 'Nom', 'Entreprise', 'Email', 'IP'], ';');
-        }
-
-        $maintenant = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'));
-        fputcsv($handle, [
-            $maintenant->format('d/m/Y'),
-            $maintenant->format('H:i:s'),
-            $visiteur['nom'],
-            $visiteur['entreprise'] !== '' ? $visiteur['entreprise'] : 'Non renseigné',
-            $visiteur['email'],
-            $request->getClientIp() ?? 'Inconnue',
-        ], ';');
-
-        fclose($handle);
-    }
-
-    private function lireVisiteursCsv(): array
-    {
-        $cheminCsv = $this->getCheminCsv();
-        if (!file_exists($cheminCsv)) {
-            return [];
-        }
+        $visiteurs = $entityManager->getRepository(VisiteurCv::class)
+            ->findBy([], ['dateEnregistrement' => 'DESC']);
 
         $lignes = [];
-        $handle = fopen($cheminCsv, 'rb');
-        if ($handle === false) {
-            return [];
+        foreach ($visiteurs as $v) {
+            $lignes[] = [
+                'date' => $v->getDateEnregistrement()->format('d/m/Y'),
+                'heure' => $v->getDateEnregistrement()->format('H:i:s'),
+                'nom' => $v->getNom(),
+                'entreprise' => $v->getEntreprise(),
+                'email' => $v->getEmail(),
+                'ip' => $v->getIp(),
+            ];
         }
 
-        // Ignorer le BOM UTF-8 éventuel
-        $bom = fread($handle, 3);
-        if ($bom !== "\xEF\xBB\xBF") {
-            rewind($handle);
-        }
-
-        $entete = fgetcsv($handle, 0, ';');
-        while (($data = fgetcsv($handle, 0, ';')) !== false) {
-            if (count($data) >= 5) {
-                $lignes[] = [
-                    'date' => $data[0] ?? '',
-                    'heure' => $data[1] ?? '',
-                    'nom' => $data[2] ?? '',
-                    'entreprise' => $data[3] ?? '',
-                    'email' => $data[4] ?? '',
-                    'ip' => $data[5] ?? '',
-                ];
-            }
-        }
-        fclose($handle);
-
-        return array_reverse($lignes);
+        return $lignes;
     }
 }
