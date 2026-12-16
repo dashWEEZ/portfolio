@@ -69,20 +69,31 @@ final class PortailController extends AbstractController
                     $erreurFormulaire = 'Veuillez cocher la case de consentement avant de valider.';
                 } else {
                     $accesCv = true;
-                    $entree = new VisiteurCv(
-                        $visiteur['nom'],
-                        $visiteur['entreprise'],
-                        $visiteur['email'],
-                        $this->recupererIpVisiteur($request)
-                    );
-                    $entityManager->persist($entree);
-                    $entityManager->flush();
+                    try {
+                        $entree = new VisiteurCv(
+                            $visiteur['nom'],
+                            $visiteur['entreprise'],
+                            $visiteur['email'],
+                            $this->recupererIpVisiteur($request)
+                        );
+                        $entityManager->persist($entree);
+                        $entityManager->flush();
+                    } catch (\Throwable) {
+                        // Base indisponible en local : on débloque quand même le CV sans faire planter la page
+                    }
                 }
             }
         }
 
         $isAdmin = (bool) $session->get('is_admin', false);
-        $logsVisiteurs = $isAdmin ? $this->lireVisiteursBdd($entityManager) : [];
+        $logsVisiteurs = [];
+        if ($isAdmin) {
+            try {
+                $logsVisiteurs = $this->lireVisiteursBdd($entityManager);
+            } catch (\Throwable) {
+                $logsVisiteurs = [];
+            }
+        }
 
         return $this->render('portail/presentation.html.twig', [
             'title' => 'CV — Maël Buffin',
