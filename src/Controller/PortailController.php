@@ -130,7 +130,7 @@ final class PortailController extends AbstractController
             }
 
             fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, ['Date', 'Heure', 'Nom', 'Entreprise', 'Email', 'IP'], ';');
+            fputcsv($handle, ['Date', 'Heure', 'Nom', 'Entreprise', 'Email', 'IP'], ';', '"', '\\');
 
             foreach ($visiteurs as $v) {
                 fputcsv($handle, [
@@ -140,16 +140,19 @@ final class PortailController extends AbstractController
                     $v->getEntreprise(),
                     $v->getEmail(),
                     $v->getIp(),
-                ], ';');
+                ], ';', '"', '\\');
             }
 
             fclose($handle);
         });
 
         $response->headers->set('Content-Type', 'text/csv; charset=utf-8');
-        $response->setContentDisposition(
-            ResponseHeaderBag::DISPOSITION_ATTACHMENT,
-            'visiteurs_cv_' . date('Y-m-d') . '.csv'
+        $response->headers->set(
+            'Content-Disposition',
+            $response->headers->makeDisposition(
+                ResponseHeaderBag::DISPOSITION_ATTACHMENT,
+                'visiteurs_cv_' . date('Y-m-d') . '.csv'
+            )
         );
 
         return $response;
