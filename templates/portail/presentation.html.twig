@@ -3,264 +3,277 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block body %}
-<div class="container py-5">
-
-    {# En-tête CV + Contact #}
-    <div class="card bg-dark border-secondary shadow-sm mb-4">
-        <div class="card-body p-4">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-8">
-                    <p class="text-uppercase text-info small fw-semibold mb-1">
-                        1<sup>re</sup> année de BUT Réseaux &amp; Télécommunications
-                    </p>
-                    <h1 class="display-5 fw-bold text-white mb-2">Maël Buffin</h1>
-                    <p class="lead text-primary fw-semibold mb-3">
-                        Objectif : Stage / Alternance — Réseaux, Systèmes &amp; Cybersécurité
-                    </p>
-                    <p class="text-light mb-0">
-                        Étudiant à l’IUT de Roanne, mes stages en PME m’ont appris à m’adapter rapidement,
-                        à m’organiser et à travailler avec rigueur en équipe.
-                    </p>
-                </div>
-
-                <div class="col-lg-4">
-                    <div class="card bg-black bg-opacity-50 border-secondary">
-                        <div class="card-body">
-                            <h2 class="h6 text-uppercase text-light border-bottom border-secondary pb-2 mb-3">
-                                Contact
-                            </h2>
-                            <ul class="list-unstyled small text-light mb-0">
-                                <li class="mb-2"><strong>Tél :</strong> 07 68 43 62 35</li>
-                                <li class="mb-2"><strong>E-mail :</strong> mael.buffin@mail.fr</li>
-                                <li class="mb-0"><strong>Secteur :</strong> Cours-la-Ville · Roanne</li>
-                            </ul>
-                        </div>
+    {# En-tête du CV #}
+    <section class="hero-box cv-header mb-4">
+        <div class="row align-items-center gy-3">
+            <div class="col-lg-8">
+                <p class="small text-secondary text-uppercase mb-1" style="letter-spacing: 0.06em;">
+                    1<sup>re</sup> année de BUT Réseaux &amp; Télécommunications
+                </p>
+                <h1 class="display-6 fw-bold mb-1">Maël Buffin</h1>
+                <p class="h6 cv-job-target mb-3">
+                    Objectif : Stage / Alternance — Réseaux, Systèmes &amp; Cybersécurité
+                </p>
+                <p class="small text-secondary mb-0">
+                    Étudiant à l'IUT de Roanne, mes stages en PME m'ont appris à m'adapter rapidement, à m'organiser et à travailler avec rigueur en équipe.
+                </p>
+            </div>
+            <div class="col-lg-4">
+                <div class="card card-glass">
+                    <div class="card-header">Contact</div>
+                    <div class="card-body small">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><span class="text-secondary">Tél :</span> 07 68 43 62 35</li>
+                            <li class="mb-2"><span class="text-secondary">E-mail :</span> mael.buffin@mail.fr</li>
+                            <li class="mb-0"><span class="text-secondary">Secteur :</span> Cours-la-Ville · Roanne</li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    {# Corps du CV : Formations / Expériences à gauche, Compétences / Langues à droite #}
-    <div class="row g-4 mb-5">
+    <div class="row g-4">
+        {# Colonne principale (gauche) #}
         <div class="col-lg-8">
-            <div class="card bg-dark border-secondary shadow-sm mb-4">
-                <div class="card-header border-secondary text-white fw-semibold">
-                    Formations
+            <section class="card card-glass mb-4">
+                <div class="card-header">
+                    <h2 class="h6 mb-0">Formations</h2>
                 </div>
-                <div class="card-body text-light">
-                    <div class="mb-4">
-                        <span class="badge bg-primary mb-1">2026 — Présent</span>
-                        <h3 class="h6 fw-bold text-white mb-1">1<sup>re</sup> année de BUT Réseaux et Télécommunications</h3>
-                        <p class="text-secondary small mb-1">IUT de Roanne — Université Jean Monnet</p>
-                        <p class="small mb-0">
+                <div class="card-body">
+                    <div class="cv-item">
+                        <span class="cv-date">2026 — Présent</span>
+                        <h3 class="h6 fw-bold mt-1 mb-1">1<sup>re</sup> année de BUT Réseaux et Télécommunications</h3>
+                        <p class="small text-light mb-1">IUT de Roanne — Université Jean Monnet</p>
+                        <p class="mb-0 small text-secondary">
                             Réseaux, administration Linux, développement (PHP/Symfony, Python, C), télécommunications et bases de la cybersécurité.
                         </p>
                     </div>
 
-                    <div>
-                        <span class="badge bg-secondary mb-1">2024 — 2026</span>
-                        <h3 class="h6 fw-bold text-white mb-1">Baccalauréat Général</h3>
-                        <p class="text-secondary small mb-1">Lycée François Brossette</p>
-                        <p class="small mb-0">
+                    <div class="cv-item">
+                        <span class="cv-date">2024 — 2026</span>
+                        <h3 class="h6 fw-bold mt-1 mb-1">Baccalauréat Général</h3>
+                        <p class="small text-light mb-1">Lycée François Brossette</p>
+                        <p class="mb-0 small text-secondary">
                             Spécialités Mathématiques et SVT (Physique-Chimie en Première).
                         </p>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div class="card bg-dark border-secondary shadow-sm">
-                <div class="card-header border-secondary text-white fw-semibold">
-                    Expériences professionnelles
+            <section class="card card-glass mb-4">
+                <div class="card-header">
+                    <h2 class="h6 mb-0">Expériences professionnelles</h2>
                 </div>
-                <div class="card-body text-light">
-                    <div class="mb-4">
-                        <span class="badge bg-primary mb-1">2025</span>
-                        <h3 class="h6 fw-bold text-white mb-1">Stage en entreprise — Eau Concept Piscine</h3>
-                        <p class="text-secondary small mb-2">Gleizé (Villefranche-sur-Saône)</p>
-                        <ul class="small mb-0">
+                <div class="card-body">
+                    <div class="cv-item">
+                        <span class="cv-date">2025</span>
+                        <h3 class="h6 fw-bold mt-1 mb-1">Stage en entreprise — Eau Concept Piscine</h3>
+                        <p class="small text-light mb-2">Gleizé (Villefranche-sur-Saône)</p>
+                        <ul class="small text-secondary mb-0">
                             <li>Suivi administratif et relationnel : élaboration de devis et facturation.</li>
                             <li>Suivi commercial (clients et fournisseurs) et appui au pôle technique.</li>
                             <li>Travail en autonomie et suivi des partenaires au quotidien.</li>
                         </ul>
                     </div>
 
-                    <div>
-                        <span class="badge bg-secondary mb-1">2024</span>
-                        <h3 class="h6 fw-bold text-white mb-1">Stage d’observation et d’appui — FL Métal</h3>
-                        <p class="text-secondary small mb-2">Thizy</p>
-                        <ul class="small mb-0">
-                            <li>Découverte de l’organisation d’une entreprise industrielle sur le terrain.</li>
-                            <li>Aide au suivi de dossiers, à la gestion d’informations et à l’archivage.</li>
-                            <li>Participation à l’accueil et aux tâches courantes de soutien administratif.</li>
+                    <div class="cv-item">
+                        <span class="cv-date">2024</span>
+                        <h3 class="h6 fw-bold mt-1 mb-1">Stage d'observation et d'appui — FL Métal</h3>
+                        <p class="small text-light mb-2">Thizy</p>
+                        <ul class="small text-secondary mb-0">
+                            <li>Découverte de l'organisation d'une entreprise industrielle sur le terrain.</li>
+                            <li>Aide au suivi de dossiers, à la gestion d'informations et à l'archivage.</li>
+                            <li>Participation aux étapes d'un projet en équipe dans le respect des consignes de sécurité.</li>
                         </ul>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
 
-        <div class="col-lg-4">
-            <div class="card bg-dark border-secondary shadow-sm mb-4">
-                <div class="card-header border-secondary text-white fw-semibold">
-                    Compétences
+            {# Téléchargement du CV PDF #}
+            <section class="card card-glass no-print mb-4">
+                <div class="card-header">
+                    <h2 class="h6 mb-0">Télécharger le CV (PDF)</h2>
                 </div>
-                <div class="card-body text-light">
-                    <p class="small text-secondary fw-semibold mb-2">Techniques</p>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                        <span class="badge border border-secondary text-light">Réseaux &amp; systèmes</span>
-                        <span class="badge border border-secondary text-light">Administration Linux</span>
-                        <span class="badge border border-secondary text-light">HTML / CSS / Symfony</span>
-                        <span class="badge border border-secondary text-light">Python &amp; C</span>
-                    </div>
-
-                    <div class="p-3 rounded border border-secondary bg-black bg-opacity-25 mb-3">
-                        <div class="fw-semibold text-white small">Cisco Networking Academy</div>
-                        <div class="text-secondary small">Introduction à la cybersécurité</div>
-                    </div>
-
-                    <p class="small text-secondary fw-semibold mb-2">Savoir-être</p>
-                    <ul class="small mb-0">
-                        <li>Relationnel client et communication</li>
-                        <li>Analyse et résolution de problèmes</li>
-                        <li>Rigueur, autonomie et travail d’équipe</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="card bg-dark border-secondary shadow-sm">
-                <div class="card-header border-secondary text-white fw-semibold">
-                    Langues
-                </div>
-                <div class="card-body text-light small">
-                    <p class="mb-2"><strong>Anglais :</strong> Niveau B2</p>
-                    <p class="mb-0"><strong>Espagnol :</strong> Notions</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {# Section Téléchargement du CV avec formulaire d'accès #}
-    <div id="telechargement-cv" class="card bg-dark border-primary shadow-sm mb-4">
-        <div class="card-header border-primary text-white fw-semibold">
-            Télécharger le CV au format PDF
-        </div>
-        <div class="card-body p-4 text-light">
-            {% if erreur_formulaire %}
-                <div class="alert alert-danger">{{ erreur_formulaire }}</div>
-            {% endif %}
-
-            {% if acces_cv %}
-                <div class="alert alert-success">
-                    Merci <strong>{{ visiteur.nom }}</strong> ! Votre demande a bien été enregistrée.
-                </div>
-                <a href="{{ path('app_cv_download') }}" class="btn btn-primary fw-semibold" data-turbo="false">
-                    Télécharger CV_Mael_Buffin.pdf
-                </a>
-            {% else %}
-                <p class="small text-secondary mb-3">
-                    Renseignez vos coordonnées ci-dessous pour débloquer le téléchargement direct du CV en PDF.
-                </p>
-                <form method="post" action="{{ path('app_presentation') }}#telechargement-cv" data-turbo="false">
-                    <input type="hidden" name="action" value="cv">
-                    <div class="row g-3 mb-3">
-                        <div class="col-md-4">
-                            <label for="nom" class="form-label small">Nom / Prénom *</label>
-                            <input type="text" class="form-control bg-black text-white border-secondary" id="nom" name="nom" value="{{ visiteur.nom }}" required>
+                <div class="card-body">
+                    {% if acces_cv %}
+                        <div class="alert alert-success py-2 small" role="alert">
+                            Merci <strong>{{ visiteur.nom }}</strong>{% if visiteur.entreprise %} ({{ visiteur.entreprise }}){% endif %}, l'accès au PDF est débloqué.
                         </div>
-                        <div class="col-md-4">
-                            <label for="entreprise" class="form-label small">Entreprise / École</label>
-                            <input type="text" class="form-control bg-black text-white border-secondary" id="entreprise" name="entreprise" value="{{ visiteur.entreprise }}">
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="{{ path('app_cv_download') }}" class="btn btn-light btn-sm fw-semibold" data-turbo="false">
+                                Télécharger le CV (PDF)
+                            </a>
+                            <button type="button" class="btn btn-outline-secondary btn-sm text-light" onclick="window.print()">
+                                Imprimer cette page
+                            </button>
                         </div>
-                        <div class="col-md-4">
-                            <label for="email" class="form-label small">Adresse e-mail *</label>
-                            <input type="email" class="form-control bg-black text-white border-secondary" id="email" name="email" value="{{ visiteur.email }}" required>
-                        </div>
-                    </div>
+                    {% else %}
+                        <p class="small text-secondary mb-3">
+                            Renseignez vos coordonnées pour débloquer le téléchargement du CV au format PDF.
+                        </p>
 
-                    <div class="form-check mb-3">
-                        <input class="form-check-input" type="checkbox" id="consentement" name="consentement" value="1" required>
-                        <label class="form-check-label small text-secondary" for="consentement">
-                            J’accepte que mes informations soient enregistrées uniquement pour le suivi des téléchargements du CV.
-                        </label>
-                    </div>
+                        {% if erreur_formulaire %}
+                            <div class="alert alert-danger py-2 small" role="alert">
+                                {{ erreur_formulaire }}
+                            </div>
+                        {% endif %}
 
-                    <button type="submit" class="btn btn-primary fw-semibold">
-                        Débloquer le téléchargement du CV
-                    </button>
-                </form>
-            {% endif %}
-        </div>
-    </div>
-
-    {# Espace Administrateur (connexion + tableau PostgreSQL + export CSV) #}
-    <div id="espace-admin" class="card bg-dark border-secondary shadow-sm">
-        <div class="card-header border-secondary d-flex justify-content-between align-items-center">
-            <span class="text-secondary small fw-semibold">Espace Administrateur</span>
-            {% if is_admin %}
-                <div class="d-flex gap-2">
-                    <a href="{{ path('app_admin_export_csv') }}" class="btn btn-light btn-sm fw-semibold" data-turbo="false">
-                        Exporter en CSV
-                    </a>
-                    <form method="post" action="{{ path('app_presentation') }}#espace-admin" class="m-0" data-turbo="false">
-                        <input type="hidden" name="action" value="admin_logout">
-                        <button type="submit" class="btn btn-outline-danger btn-sm">Déconnexion</button>
-                    </form>
+                        <form method="post" action="{{ path('app_presentation') }}" data-turbo="false">
+                            <input type="hidden" name="action" value="cv">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="nom" class="form-label small">Nom et prénom *</label>
+                                    <input type="text" class="form-control form-control-sm" id="nom" name="nom" value="{{ visiteur.nom }}" placeholder="Ex. Jean Dupont" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="entreprise" class="form-label small">Entreprise / École</label>
+                                    <input type="text" class="form-control form-control-sm" id="entreprise" name="entreprise" value="{{ visiteur.entreprise }}" placeholder="Ex. Orange, IUT...">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email" class="form-label small">Adresse e-mail *</label>
+                                    <input type="email" class="form-control form-control-sm" id="email" name="email" value="{{ visiteur.email }}" placeholder="nom@entreprise.fr" required>
+                                </div>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input" type="checkbox" id="consentement" name="consentement" required>
+                                <label class="form-check-label small text-secondary" for="consentement">
+                                    J'accepte l'enregistrement de mes coordonnées uniquement pour le suivi de candidature.
+                                </label>
+                            </div>
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-light btn-sm fw-semibold">
+                                    Accéder au CV PDF
+                                </button>
+                            </div>
+                        </form>
+                    {% endif %}
                 </div>
-            {% endif %}
-        </div>
-        <div class="card-body text-light">
-            {% if erreur_admin %}
-                <div class="alert alert-danger py-2 small">{{ erreur_admin }}</div>
-            {% endif %}
+            </section>
 
-            {% if is_admin %}
-                <p class="small text-secondary mb-3">
-                    Téléchargements enregistrés en base PostgreSQL ({{ logs_visiteurs|length }}) :
-                </p>
-                {% if logs_visiteurs is empty %}
-                    <p class="small text-secondary mb-0">Aucun enregistrement pour le moment.</p>
+            {# Accès administrateur discret #}
+            <div class="no-print">
+                {% if erreur_admin %}
+                    <div class="alert alert-danger py-2 small mt-3" role="alert">{{ erreur_admin }}</div>
+                {% endif %}
+
+                {% if is_admin %}
+                    <section class="card card-glass mt-3">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h2 class="h6 mb-0">Suivi des téléchargements CV</h2>
+                            <span class="small text-secondary">Admin</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <a href="{{ path('app_admin_export_csv') }}" class="btn btn-light btn-sm fw-semibold" data-turbo="false">
+                                    Exporter en CSV
+                                </a>
+                                <form method="post" action="{{ path('app_presentation') }}" data-turbo="false">
+                                    <input type="hidden" name="action" value="admin_logout">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Déconnexion</button>
+                                </form>
+                            </div>
+
+                            {% if logs_visiteurs is empty %}
+                                <p class="small text-secondary mb-0">Aucune inscription enregistrée.</p>
+                            {% else %}
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-striped table-sm align-middle mb-0 small">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Heure</th>
+                                                <th>Nom</th>
+                                                <th>Entreprise</th>
+                                                <th>E-mail</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for log in logs_visiteurs %}
+                                                <tr>
+                                                    <td>{{ log.date }}</td>
+                                                    <td>{{ log.heure }}</td>
+                                                    <td>{{ log.nom }}</td>
+                                                    <td>{{ log.entreprise }}</td>
+                                                    <td>{{ log.email }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </section>
                 {% else %}
-                    <div class="table-responsive">
-                        <table class="table table-dark table-striped table-hover table-sm align-middle small mb-0">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Heure</th>
-                                    <th>Nom</th>
-                                    <th>Entreprise</th>
-                                    <th>E-mail</th>
-                                    <th>IP</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for log in logs_visiteurs %}
-                                    <tr>
-                                        <td>{{ log.date }}</td>
-                                        <td>{{ log.heure }}</td>
-                                        <td>{{ log.nom }}</td>
-                                        <td>{{ log.entreprise ?: '—' }}</td>
-                                        <td>{{ log.email }}</td>
-                                        <td><code>{{ log.ip }}</code></td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+                    <button type="button" class="admin-gear-btn" data-bs-toggle="modal" data-bs-target="#adminModal" aria-label="Accès administrateur">
+                        &#9881;
+                    </button>
+
+                    <div class="modal fade" id="adminModal" tabindex="-1" aria-labelledby="adminModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content bg-dark text-light border-secondary">
+                                <div class="modal-header border-secondary">
+                                    <h3 class="modal-title h6 mb-0" id="adminModalLabel">Connexion administrateur</h3>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                                </div>
+                                <form method="post" action="{{ path('app_presentation') }}" data-turbo="false">
+                                    <div class="modal-body">
+                                        <input type="hidden" name="action" value="admin_login">
+                                        <label for="admin_code" class="form-label small text-secondary">Mot de passe</label>
+                                        <input type="password" class="form-control form-control-sm" id="admin_code" name="admin_code" placeholder="Code..." required>
+                                    </div>
+                                    <div class="modal-footer border-secondary">
+                                        <button type="button" class="btn btn-outline-secondary btn-sm text-light" data-bs-dismiss="modal">Annuler</button>
+                                        <button type="submit" class="btn btn-light btn-sm fw-semibold">Valider</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 {% endif %}
-            {% else %}
-                <form method="post" action="{{ path('app_presentation') }}#espace-admin" class="row g-2 align-items-center" data-turbo="false">
-                    <input type="hidden" name="action" value="admin_login">
-                    <div class="col-auto">
-                        <label for="admin_code" class="visually-hidden">Code administrateur</label>
-                        <input type="password" class="form-control form-control-sm bg-black text-white border-secondary" id="admin_code" name="admin_code" placeholder="Code administrateur" required>
+            </div>
+        </div>
+
+        {# Colonne latérale (droite) : Compétences & Langues #}
+        <div class="col-lg-4">
+            <section class="card card-glass mb-4">
+                <div class="card-header">
+                    <h2 class="h6 mb-0">Compétences</h2>
+                </div>
+                <div class="card-body">
+                    <p class="small text-secondary mb-2">Techniques</p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge-tech">Réseaux &amp; systèmes</span>
+                        <span class="badge-tech">Administration Linux</span>
+                        <span class="badge-tech">HTML / CSS / Symfony</span>
+                        <span class="badge-tech">Python &amp; C</span>
                     </div>
-                    <div class="col-auto">
-                        <button type="submit" class="btn btn-outline-secondary btn-sm">Accéder</button>
+
+                    <div class="p-2 rounded border border-secondary border-opacity-25 mb-3 small">
+                        <strong class="d-block text-light">Cisco Networking Academy</strong>
+                        <span class="text-secondary">Introduction à la cybersécurité</span>
                     </div>
-                </form>
-            {% endif %}
+
+                    <p class="small text-secondary mb-2">Savoir-être</p>
+                    <ul class="small text-secondary mb-0">
+                        <li>Relationnel client et communication</li>
+                        <li>Analyse et résolution de problèmes</li>
+                        <li>Rigueur, autonomie et travail d'équipe</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card card-glass">
+                <div class="card-header">
+                    <h2 class="h6 mb-0">Langues</h2>
+                </div>
+                <div class="card-body small">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><strong>Anglais :</strong> Niveau B2</li>
+                        <li class="mb-0"><strong>Espagnol :</strong> Notions</li>
+                    </ul>
+                </div>
+            </section>
         </div>
     </div>
-
-</div>
 {% endblock %}
