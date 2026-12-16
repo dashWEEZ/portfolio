@@ -29,4 +29,4 @@ RUN mkdir -p var/cache var/log \
 
 EXPOSE 80
 
-CMD ["sh", "-c", "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && php bin/console cache:clear --env=prod && php bin/console assets:install public --no-interaction && chown -R www-data:www-data /var/www/html/var && apache2-foreground"]
+CMD ["sh", "-c", "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && php bin/console importmap:install --no-interaction && php bin/console asset-map:compile --no-interaction && php bin/console cache:clear --env=prod && chown -R www-data:www-data /var/www/html/var /var/www/html/public && apache2-foreground"]
