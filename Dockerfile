@@ -3,9 +3,10 @@ FROM php:8.3-apache
 RUN apt-get update && apt-get install -y \
     libpq-dev \
     libzip-dev \
+    libicu-dev \
     unzip \
     git \
-    && docker-php-ext-install pdo pdo_pgsql zip \
+    && docker-php-ext-install pdo pdo_pgsql zip intl \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
@@ -28,4 +29,4 @@ RUN mkdir -p var/cache var/log \
 
 EXPOSE 80
 
-CMD ["sh", "-c", "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && php bin/console cache:clear --env=prod && apache2-foreground"]
+CMD ["sh", "-c", "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && php bin/console cache:clear --env=prod && php bin/console assets:install public --no-interaction && chown -R www-data:www-data /var/www/html/var && apache2-foreground"]
